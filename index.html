@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--soft);padding:20px;font-size:13px}
   <h2 id="title"></h2>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Click a category to see its files • Click a file to view it • Use ✕ to go back</footer>
+
 
 <div id="viewer">
   <div class="box">
@@ -79,14 +79,14 @@ footer{text-align:center;color:var(--soft);padding:20px;font-size:13px}
 </div>
 
 <script>
-/* ============ EDIT HERE (code lang ang pwedeng mag-edit) ============ */
+
 const PROFILE = {
-  name: "Your Name Here",
-  bio: "Student • Course/Grade • School Name. Welcome to my portfolio of quizzes, activities, exam, and projects!",
+  name: "Mark Dennis J. Añano",
+  bio: "BSCS-3B",
   picture: "profile.jpeg"
 };
 
-// Ang "file" ay dapat kapareho ng pangalan ng file sa repo (same folder as index.html)
+
 const DATA = {
   quizzes: {
     label: "Quizzes", single: "Quiz",
@@ -117,11 +117,12 @@ const DATA = {
     items: [
       { name: "Project 1", file: "proj1.jpeg" },
       { name: "Project 1.1", file: "proj1.1.jpeg" },
+       { name: "Project 2", file: "proj2.jpeg" },
       { name: "Project 2.1", file: "proj2.1.jpeg" }
     ]
   }
 };
-/* ==================================================================== */
+
 
 const $ = id => document.getElementById(id);
 const isImg = f => /\.(png|jpe?g|gif|webp)$/i.test(f);
