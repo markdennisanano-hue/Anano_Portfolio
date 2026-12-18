@@ -24,7 +24,7 @@ h2{margin:22px 0 14px}
 .item:hover{transform:translateY(-4px);border-color:var(--blue)}
 .cat{text-align:center;padding:28px 18px}
 .cat .ico{font-size:38px}
-.cat h3{margin:8px 0 4px;font-size:18px}
+.cat h3{margin:8px 0 4px;font-size:20px}
 .tag{display:inline-block;background:var(--pastel);color:var(--deep);font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;margin-bottom:10px}
 .item h3{font-size:15px;word-break:break-word}
 .item small{color:var(--soft)}
@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--soft);padding:20px;font-size:13px}
 </head>
 <body>
 <nav>
-  <b>My Portfolio</b>
+  <b>📘 My Portfolio</b>
   <button data-c="home" class="active">Home</button>
   <button data-c="quizzes">Quizzes</button>
   <button data-c="activities">Activities</button>
@@ -79,17 +79,17 @@ footer{text-align:center;color:var(--soft);padding:20px;font-size:13px}
 </div>
 
 <script>
-
+/* ============ EDIT HERE (code lang ang pwedeng mag-edit) ============ */
 const PROFILE = {
-  name: "Mark Dennis J. Añano",
-  bio: "BSCS-3B",
+  name: "Your Name Here",
+  bio: "Student • Course/Grade • School Name. Welcome to my portfolio of quizzes, activities, exam, and projects!",
   picture: "profile.jpeg"
 };
 
-
+// Ang "file" ay dapat kapareho ng pangalan ng file sa repo (same folder as index.html)
 const DATA = {
   quizzes: {
-    label: "Quizzes", 
+    label: "Quizzes", single: "Quiz",
     items: [
       { name: "Quiz 1", file: "quizz1.jpeg" },
       { name: "Quiz 2", file: "quiz 2.png" },
@@ -99,25 +99,24 @@ const DATA = {
     ]
   },
   activities: {
-    label: "Activities",
+    label: "Activities", single: "Activity",
     items: [
       { name: "Activity 1", file: "Activity 1.docx.pdf" },
       { name: "Activity 2", file: "Activity2.docx.pdf" }
     ]
   },
   exam: {
-    label: "Exam",
+    label: "Exam", single: "Exam",
     items: [
       { name: "Long Quiz", file: "long quiz.png" },
       { name: "Mark", file: "mark.jpeg" }
     ]
   },
   projects: {
-    label: "Projects", icon: "🚀",
+    label: "Projects", single: "Project",
     items: [
       { name: "Project 1", file: "proj1.jpeg" },
       { name: "Project 1.1", file: "proj1.1.jpeg" },
-      { name: "Project 2", file: "proj2.jpeg" },
       { name: "Project 2.1", file: "proj2.1.jpeg" }
     ]
   }
@@ -138,7 +137,7 @@ function show(c){
   if (c === 'home'){
     $('title').textContent = 'Categories';
     g.innerHTML = Object.entries(DATA).map(([k,v]) =>
-      `<div class="item cat" data-cat="${k}"><div class="ico">${v.icon}</div><h3>${v.label}</h3><small>${v.items.length} file${v.items.length>1?'s':''}</small></div>`
+      `<div class="item cat" data-cat="${k}">${v.icon?`<div class="ico">${v.icon}</div>`:""}<h3>${v.label}</h3><small>${v.items.length} file${v.items.length>1?'s':''}</small></div>`
     ).join('');
     return;
   }
@@ -146,7 +145,7 @@ function show(c){
   $('title').textContent = d.label;
   g.innerHTML = d.items.map((it,i) => {
     const th = isImg(it.file) ? `style="background-image:url('${url(it.file)}')"` : '';
-    return `<div class="item" data-c="${c}" data-i="${i}"><div class="thumb" ${th}>${isImg(it.file)?'':'📄'}</div><span class="tag">${d.label.replace(/s$/,'')}</span><h3>${it.name}</h3><small>${it.file}</small></div>`;
+    return `<div class="item" data-c="${c}" data-i="${i}"><div class="thumb" ${th}>${isImg(it.file)?'':'📄'}</div><h3>${it.name}</h3></div>`;
   }).join('');
 }
 
